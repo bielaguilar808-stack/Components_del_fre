@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Components del fre</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F1F5F9;
+    color: #172033;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 38px 15px;
+    text-align: center;
+}
+
+header h1 { margin: 0; font-size: 30px; }
+header p { color: #cbd9ed; }
+
+nav {
+    background: #243f67;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav button {
+    background: white;
+    color: #172b4d;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover { background: #b9d6ff; }
+
+main {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.seccio {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.seccio.activa { display: block; }
+
+h2 { color: #245da5; }
+
+h3 { color: #243f67; }
+
+.targeta {
+    background: #edf3fc;
+    padding: 17px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+details {
+    background: #edf3fc;
+    padding: 17px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #244b80;
+}
+
+button.accion {
+    background: #245da5;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button.accion:hover { background: #173d70; }
+
+.pregunta {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+#resultat, #resultatActivitats {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #667085;
+    padding: 25px;
+}
+
+small { color: #667085; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>COMPONENTS DEL FRE</h1>
+    <p>Electromecànica de vehicles</p>
+    
+</header>
+
+<nav>
+    <button onclick="mostrar('inici')">Inici</button>
+    <button onclick="mostrar('teoria')">Teoria</button>
+    <button onclick="mostrar('activitats')">Activitats</button>
+    <button onclick="mostrar('examen')">Examen</button>
+</nav>
+
+<main>
+
+<!-- INICI -->
+
+<section id="inici" class="seccio activa">
+    <h2>Benvingut Martí!</h2>
+
+    <div class="targeta">
+        <h3> Teoria interactiva</h3>
+        
+    </div>
+
+    <div class="targeta">
+        <h3> Activitats</h3>
+        
+    </div>
+
+    <div class="targeta">
+        <h3> Examen final</h3>
+        
+    </div>
+
+    <button class="accio accion" onclick="mostrar('teoria')">
+        Començar a estudiar
+    </button>
+</section>
+
+
+<!-- TEORIA -->
+
+<section id="teoria" class="seccio">
+<h2> Teoria interactiva</h2>
+
+<p>Martí selecciona cada apartat per consultar-ne el resum.</p>
+
+<details>
+<summary>1. El pedal de fre</summary>
+<p>És una palanca que transmet la força del conductor al cilindre mestre mitjançant un empenyedor.</p>
+<ul>
+<li>Activa el fre de servei.</li>
+<li>Incorpora un interruptor per encendre els llums de fre.</li>
+<li>Una molla permet retornar-lo a la posició de repòs.</li>
+<li>La relació mecànica és aproximadament d'1:5 a 1:8.</li>
+</ul>
+</details>
+
+<details>
+<summary>2. El servofrè</summary>
+<p>És un dispositiu que amplifica la força que el conductor aplica sobre el pedal, reduint l'esforç necessari per frenar.</p>
+<p>Se situa entre el pedal de fre i el cilindre mestre.</p>
+
+<h3>Tipus de servofrè</h3>
+<ul>
+<li><b>Per buit:</b> aprofita la diferència de pressió entre dues cambres.</li>
+<li><b>Mastervac:</b> és un dels més utilitzats i es munta entre el pedal i la bomba.</li>
+<li><b>Hidrovac:</b> utilitza la depressió i es pot accionar hidràulicament a distància.</li>
+<li><b>Hidràulic:</b> aprofita la pressió generada per la bomba de direcció.</li>
+</ul>
+</details>
+
+<details>
+<summary>3. La bomba de buit</summary>
+<p>Genera la depressió necessària per al funcionament del servofrè.</p>
+<ul>
+<li>Les bombes mecàniques es connecten a l'arbre de lleves.</li>
+<li>Les bombes electròniques funcionen amb un motor elèctric.</li>
+<li>La depressió indicada als apunts és de 0,5 a 0,9 bars.</li>
+</ul>
+</details>
+
+<details>
+<summary>4. Correctors de frenada</summary>
+<p>Regulen la pressió de frenada de l'eix posterior per evitar el bloqueig de les rodes i mantenir l'estabilitat.</p>
+
+<p>Els principals tipus són:</p>
+<ul>
+<li><b>Fix:</b> limita la pressió a partir d'un valor determinat.</li>
+<li><b>En funció de la càrrega:</b> regula la pressió segons el pes del vehicle.</li>
+<li><b>Integrat en el bombí:</b> limita la pressió que rep el bombí.</li>
+<li><b>Per desceleració:</b> actua segons la desceleració del vehicle.</li>
+<li><b>En funció de la pressió:</b> equilibra la frenada entre els dos eixos.</li>
+</ul>
+
+<h3>ABS i EBD</h3>
+<p>L'EBD distribueix electrònicament la força de frenada entre els eixos utilitzant el sistema ABS.</p>
+</details>
+
+<details>
+<summary>5. Les canalitzacions</summary>
+<p>Són els conductes que permeten circular el líquid de frens entre els diferents elements del circuit.</p>
+
+<ul>
+<li><b>Rígides:</b> canonades generalment d'acer.</li>
+<li><b>Flexibles:</b> tubs de cautxú amb revestiment protector.</li>
+</ul>
+
+<p>Les unions es fan mitjançant maneguets de connexió. Les abraçadores eviten vibracions i sorolls.</p>
+</details>
+
+<details>
+<summary>6. El líquid de frens</summary>
+<p>És l'element que transmet la pressió des de la bomba fins als bombins o les pinces de fre.</p>
+
+<h3>Propietats principals</h3>
+<ul>
+<li><b>Punt d'ebullició:</b> temperatura a partir de la qual passa a estat gasós.</li>
+<li><b>Punt d'ebullició humit:</b> temperatura d'ebullició amb un 3,5% d'aigua.</li>
+<li><b>Viscositat:</b> ha de variar el mínim possible amb la temperatura.</li>
+<li><b>Anticorrosiu:</b> protegeix els elements del circuit.</li>
+<li><b>Compatibilitat:</b> no ha de deteriorar els elastòmers.</li>
+</ul>
+
+<h3>Tipus</h3>
+<ul>
+<li><b>Èters de glicol:</b> són higroscòpics, absorbeixen humitat. Els apunts recomanen substituir-los cada 2 o 3 anys.</li>
+<li><b>Olis minerals:</b> no són higroscòpics i no s'han de barrejar amb els líquids DOT.</li>
+</ul>
+</details>
+
+<details>
+<summary>7. Llum de fre</summary>
+<p>El llum de fre o STOP indica als altres conductors que s'està utilitzant el fre de servei.</p>
+
+<p>Quan es prem el pedal, el commutador tanca el circuit elèctric i els pilots s'encenen. Quan es deixa anar, el circuit s'interromp i s'apaguen.</p>
+</details>
+
+<details>
+<summary>8. Testimonis lluminosos</summary>
+
+<h3>Testimoni del nivell del líquid</h3>
+<p>S'encén quan el nivell del líquid de frens disminueix. Un sensor amb flotador detecta la baixada del nivell.</p>
+
+<h3>Testimoni de desgast de pastilles</h3>
+<p>Indica que les pastilles han arribat al gruix mínim. Un cable entra en contacte amb el disc i activa el testimoni.</p>
+
+<h3>Testimoni del fre d'estacionament</h3>
+<p>Indica que el fre de mà està accionat mitjançant un polsador que tanca el circuit elèctric.</p>
+</details>
+
+<div class="targeta">
+<b>Consell:</b> Ànims Martí, llegeix tots els apartats per estar preparat per l'examen.
+</div>
+
+<!-- ==========================================
+     APRENEM INTERACTUANT: LES 8 UNITATS
+========================================== -->
+
+<style>
+.interactiu {
+  background: #ffffff;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 22px 0;
+  color: #000000;
+}
+.interactiu h3 { color: #174b82; }
+.interactiu button, .interactiu select {
+  padding: 10px 14px;
+  margin: 5px;
+  border: 0;
+  border-radius: 7px;
+  background: #174b82;
+  color: #ffffff;
+  cursor: pointer;
+}
+.interactiu button:hover { background: #104c7d; }
+.interactiu .resultat {
+  background: #f1f5f9;
+  border-left: 4px solid #1769aa;
+  padding: 12px;
+  border-radius: 5px;
+  margin-top: 12px;
+  min-height: 35px;
+  color: #000000;
+}
+.interactiu .opcio {
+  display: block;
+  background: white;
+  color: #172033;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+  width: 100%;
+}
+.interactiu .opcio:hover { background: #e0efff; }
+.interactiu .visual {
+  background: #dce8f4;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  margin: 12px 0;
+}
+.interactiu .peca {
+  display: inline-block;
+  background: #174b82;
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
+  margin: 5px;
+}
+.interactiu .correcte { color: #14783b; font-weight: bold; }
+.interactiu .incorrecte { color: #b42318; font-weight: bold; }
+.interactiu input[type=range] { width: 90%; }
+</style>
+
+<h2>Aprèn interactuant: components del fre</h2>
+<p>
+Martí ara que ja has llegit la teoria, posa a prova els teus coneixements
+amb aquestes vuit activitats interactives.
+</p>
+
+<!-- UNITAT 1 -->
+<div class="interactiu">
+<h3>1. El pedal de fre</h3>
+<p>Prem el pedal per veure què passa quan el conductor frena.</p>
+
+<div class="visual">
+  <div id="pedalVisual" class="peca">PEDAL DE FRE</div>
+  <div>↓</div>
+  <div class="peca">Empenyedor</div>
+  <div>↓</div>
+  <div class="peca">Cilindre mestre</div>
+  <p id="pedalEstat">El pedal està en repòs.</p>
+</div>
+
+<button onclick="premPedal()">Prémer el pedal</button>
+<button onclick="alliberaPedal()">Alliberar el pedal</button>
+
+<div class="resultat" id="pedalInfo">
+En repòs, la molla manté el pedal a la seva posició inicial.
+</div>
+
+<p><b>Pregunta:</b> Quina és la funció principal del pedal?</p>
+<button class="opcio" onclick="resposta('p1',false)">A. Refredar els frens.</button>
+<button class="opcio" onclick="resposta('p1',true)">B. Transmetre la força del conductor al cilindre mestre.</button>
+<button class="opcio" onclick="resposta('p1',false)">C. Regular la temperatura del líquid.</button>
+<div id="p1" class="resultat"></div>
+</div>
+
+<!-- UNITAT 2 -->
+<div class="interactiu">
+<h3>2. El servofrè</h3>
+<p>
+El servofrè amplifica la força que el conductor aplica sobre el pedal.
+Selecciona una fase del seu funcionament.
+</p>
+
+<div class="visual">
+  <div class="peca">Pedal</div>
+  <div>↓</div>
+  <div class="peca">Servofrè</div>
+  <div>↓</div>
+  <div class="peca">Cilindre mestre</div>
+</div>
+
+<button onclick="servoFase(0)">1. Repòs</button>
+<button onclick="servoFase(1)">2. Frenada</button>
+<button onclick="servoFase(2)">3. Assistència</button>
+
+<div class="resultat" id="servoInfo">
+Selecciona una fase per veure què passa.
+</div>
+
+<p><b>Pregunta:</b> On està situat el servofrè?</p>
+<button class="opcio" onclick="resposta('p2',false)">A. Entre les rodes i els discos.</button>
+<button class="opcio" onclick="resposta('p2',true)">B. Entre el pedal i el cilindre mestre.</button>
+<button class="opcio" onclick="resposta('p2',false)">C. Dins del dipòsit de líquid.</button>
+<div id="p2" class="resultat"></div>
+</div>
+
+<!-- UNITAT 3 -->
+<div class="interactiu">
+<h3>3. La bomba de buit</h3>
+<p>
+La bomba de buit genera la depressió necessària per al funcionament
+del servofrè. Mou el control per observar el valor de depressió.
+</p>
+
+<div class="visual">
+  <div class="peca">BOMBA DE BUIT</div>
+  <p>Depressió generada:</p>
+  <strong id="buitValor">0,5 bars</strong>
+  <br>
+  <input type="range" min="0.5" max="0.9" step="0.1"
+  value="0.5" oninput="canviaBuit(this.value)">
+</div>
+
+<div class="resultat" id="buitInfo">
+La bomba genera una pressió negativa que permet ajudar el servofrè.
+</div>
+
+<p><b>Pregunta:</b> Quina funció té la bomba de buit?</p>
+<button class="opcio" onclick="resposta('p3',true)">A. Generar la depressió necessària per al servofrè.</button>
+<button class="opcio" onclick="resposta('p3',false)">B. Escalfar el líquid de frens.</button>
+<button class="opcio" onclick="resposta('p3',false)">C. Accionar directament les pastilles.</button>
+<div id="p3" class="resultat"></div>
+</div>
+
+<!-- UNITAT 4 -->
+<div class="interactiu">
+<h3>4. Correctors de frenada de l'eix del darrere</h3>
+<p>
+Els correctors regulen la pressió de frenada de l'eix posterior.
+Selecciona la càrrega del vehicle.
+</p>
+
+<div class="visual">
+  <div class="peca">EIX DAVANTER</div>
+  <div class="peca">EIX POSTERIOR</div>
+  <p id="carregaText">Càrrega del vehicle: mitjana</p>
+  <div id="correctorVisual" class="peca">Pressió posterior regulada</div>
+</div>
+
+<label for="carrega">Càrrega del vehicle:</label>
+<select id="carrega" onchange="canviaCarrega(this.value)">
+  <option value="baixa">Baixa</option>
+  <option value="mitjana" selected>Mitjana</option>
+  <option value="alta">Alta</option>
+</select>
+
+<div class="resultat" id="carregaInfo">
+El corrector adapta la pressió de frenada a les condicions del vehicle.
+</div>
+
+<p><b>Pregunta:</b> Per què es limita la pressió de frenada del darrere?</p>
+<button class="opcio" onclick="resposta('p4',false)">A. Perquè les rodes del davant no girin.</button>
+<button class="opcio" onclick="resposta('p4',true)">B. Per evitar el bloqueig de les rodes del darrere.</button>
+<button class="opcio" onclick="resposta('p4',false)">C. Per augmentar la temperatura dels frens.</button>
+<div id="p4" class="resultat"></div>
+</div>
+
+<!-- UNITAT 5 -->
+<div class="interactiu">
+<h3>5. Les canalitzacions</h3>
+<p>
+Les canalitzacions permeten que el líquid circuli pel circuit hidràulic.
+Selecciona cada tipus per conèixer-ne les característiques.
+</p>
+
+<div class="visual">
+  <div class="peca">Canonada rígida</div>
+  <div class="peca">Tub flexible</div>
+</div>
+
+<button onclick="canalitzacio('rigida')">Canonada rígida</button>
+<button onclick="canalitzacio('flexible')">Tub flexible</button>
+
+<div class="resultat" id="canalInfo">
+Selecciona un tipus de canalització.
+</div>
+
+<p><b>Pregunta:</b> De quin material es fabriquen generalment les canalitzacions rígides?</p>
+<button class="opcio" onclick="resposta('p5',false)">A. De paper.</button>
+<button class="opcio" onclick="resposta('p5',true)">B. D'acer.</button>
+<button class="opcio" onclick="resposta('p5',false)">C. De fusta.</button>
+<div id="p5" class="resultat"></div>
+</div>
+
+<!-- UNITAT 6 -->
+<div class="interactiu">
+<h3>6. El líquid de frens</h3>
+<p>
+El líquid de frens transmet la pressió entre la bomba i els bombins.
+Observa què passa quan absorbeix humitat.
+</p>
+
+<div class="visual">
+  <div class="peca">Líquid de frens</div>
+  <p id="liquidEstat">Líquid en bon estat</p>
+  <strong id="ebullicio">Punt d'ebullició: més alt</strong>
+</div>
+
+<button onclick="liquidFrens(false)">Líquid sec</button>
+<button onclick="liquidFrens(true)">Líquid amb humitat</button>
+
+<div class="resultat" id="liquidInfo">
+El líquid de frens és higroscòpic: absorbeix la humitat de l'ambient.
+</div>
+
+<p><b>Pregunta:</b> Què passa quan el líquid absorbeix aigua?</p>
+<button class="opcio" onclick="resposta('p6',false)">A. Augmenta el seu punt d'ebullició.</button>
+<button class="opcio" onclick="resposta('p6',true)">B. Disminueix el seu punt d'ebullició.</button>
+<button class="opcio" onclick="resposta('p6',false)">C. Es converteix en oli mineral.</button>
+<div id="p6" class="resultat"></div>
+</div>
+
+<!-- UNITAT 7 -->
+<div class="interactiu">
+<h3>7. La llum de fre</h3>
+<p>
+El commutador situat al pedal tanca el circuit elèctric quan es prem
+el pedal i encén els llums de fre.
+</p>
+
+<div class="visual">
+  <div class="peca">Pedal de fre</div>
+  <div>↓</div>
+  <div class="peca">Commutador</div>
+  <div>↓</div>
+  <div id="llumStop" class="peca">LLUM STOP: APAGAT</div>
+</div>
+
+<button onclick="llumFre(true)">Prémer el pedal</button>
+<button onclick="llumFre(false)">Deixar anar el pedal</button>
+
+<div class="resultat" id="llumInfo">
+El circuit està obert i els llums estan apagats.
+</div>
+
+<p><b>Pregunta:</b> Què fa el commutador quan premem el pedal?</p>
+<button class="opcio" onclick="resposta('p7',true)">A. Tanca el circuit elèctric.</button>
+<button class="opcio" onclick="resposta('p7',false)">B. Desconnecta la bateria.</button>
+<button class="opcio" onclick="resposta('p7',false)">C. Redueix la pressió hidràulica.</button>
+<div id="p7" class="resultat"></div>
+</div>
+
+<!-- UNITAT 8 -->
+<div class="interactiu">
+<h3>8. Els testimonis lluminosos</h3>
+<p>
+Selecciona un testimoni del quadre d'instruments per saber què indica.
+</p>
+
+<div class="visual">
+  <div class="peca">QUADRE D'INSTRUMENTS</div>
+  <p id="testimoniIcona" style="font-size:30px">⚠️</p>
+  <strong id="testimoniNom">Selecciona un testimoni</strong>
+</div>
+
+<button onclick="testimoni('nivell')">Nivell del líquid</button>
+<button onclick="testimoni('pastilles')">Desgast de pastilles</button>
+<button onclick="testimoni('estacionament')">Fre d'estacionament</button>
+
+<div class="resultat" id="testimoniInfo">
+Tria un dels tres testimonis.
+</div>
+
+<p><b>Pregunta:</b> Quin element detecta el nivell del líquid de frens?</p>
+<button class="opcio" onclick="resposta('p8',false)">A. Un sensor de temperatura.</button>
+<button class="opcio" onclick="resposta('p8',true)">B. Un sensor amb flotador.</button>
+<button class="opcio" onclick="resposta('p8',false)">C. Un sensor de velocitat.</button>
+<div id="p8" class="resultat"></div>
+</div>
+
+<div class="interactiu">
+<h3>Resultat de les activitats interactives</h3>
+<p>Comprova quantes preguntes has encertat.</p>
+<strong id="puntuacioInteractiva">0 de 8 preguntes correctes</strong>
+<button onclick="reiniciaInteractiu()">Reiniciar les preguntes</button>
+</div>
+
+<script>
+const respostesInteractives = {};
+
+function resposta(id, correcta) {
+  const zona = document.getElementById(id);
+  if (respostesInteractives[id] === undefined) {
+    respostesInteractives[id] = correcta;
+  } else {
+    respostesInteractives[id] = correcta;
+  }
+
+  zona.innerHTML = correcta
+    ? '<span class="correcte">Correcte! Molt bé.</span>'
+    : '<span class="incorrecte">No és correcte. Torna a llegir la teoria i prova-ho de nou.</span>';
+
+  actualitzaPuntuacio();
+}
+
+function actualitzaPuntuacio() {
+  const total = Object.values(respostesInteractives).filter(Boolean).length;
+  document.getElementById("puntuacioInteractiva").textContent =
+    total + " de 8 preguntes correctes";
+}
+
+function reiniciaInteractiu() {
+  for (let i = 1; i <= 8; i++) {
+    delete respostesInteractives["p" + i];
+    document.getElementById("p" + i).textContent = "";
+  }
+  actualitzaPuntuacio();
+}
+
+function premPedal() {
+  document.getElementById("pedalEstat").textContent = "Pedal premut";
+  document.getElementById("pedalInfo").textContent =
+    "El pedal actua com una palanca i transmet la força mitjançant l'empenyedor al cilindre mestre. També s'activa el commutador de la llum de fre.";
+}
+function alliberaPedal() {
+  document.getElementById("pedalEstat").textContent = "Pedal en repòs";
+  document.getElementById("pedalInfo").textContent =
+    "La molla retorna el pedal a la posició de repòs i el commutador deixa d'encendre la llum de fre.";
+}
+
+function servoFase(fase) {
+  const info = document.getElementById("servoInfo");
+  if (fase === 0) {
+    info.textContent =
+      "En repòs, les dues cambres tenen la mateixa depressió. El servofrè no amplifica la força.";
+  } else if (fase === 1) {
+    info.textContent =
+      "Quan es prem el pedal, es desplaça el conjunt de comandament i es modifica la situació de les vàlvules.";
+  } else {
+    info.textContent =
+      "La diferència de pressió entre les cambres provoca el desplaçament del pistó i ajuda a accionar el cilindre mestre.";
+  }
+}
+
+function canviaBuit(valor) {
+  document.getElementById("buitValor").textContent =
+    Number(valor).toFixed(1).replace(".", ",") + " bars";
+  document.getElementById("buitInfo").textContent =
+    "La depressió generada per la bomba de buit es troba dins del rang indicat a la teoria: de 0,5 a 0,9 bars.";
+}
+
+function canviaCarrega(valor) {
+  const text = document.getElementById("carregaText");
+  const info = document.getElementById("carregaInfo");
+  if (valor === "baixa") {
+    text.textContent = "Càrrega del vehicle: baixa";
+    info.textContent =
+      "Amb poca càrrega, el compensador limita la pressió posterior segons la força que exerceix el ressort.";
+  } else if (valor === "mitjana") {
+    text.textContent = "Càrrega del vehicle: mitjana";
+    info.textContent =
+      "El compensador adapta la pressió de sortida a la càrrega que suporta l'eix posterior.";
+  } else {
+    text.textContent = "Càrrega del vehicle: alta";
+    info.textContent =
+      "Quan augmenta la càrrega, el ressort exerceix més força i permet una pressió màxima de sortida més gran.";
+  }
+}
+
+function canalitzacio(tipus) {
+  const info = document.getElementById("canalInfo");
+  if (tipus === "rigida") {
+    info.textContent =
+      "Les canalitzacions rígides s'anomenen canonades i generalment es fabriquen d'acer.";
+  } else {
+    info.textContent =
+      "Els tubs flexibles són de cautxú protegit amb un revestiment metàl·lic o tèxtil. Absorbeixen les oscil·lacions del moviment del vehicle.";
+  }
+}
+
+function liquidFrens(humit) {
+  if (humit) {
+    document.getElementById("liquidEstat").textContent = "Líquid amb humitat";
+    document.getElementById("ebullicio").textContent =
+      "Punt d'ebullició: més baix";
+    document.getElementById("liquidInfo").textContent =
+      "Quan absorbeix aigua, el líquid perd propietats i disminueix considerablement la seva temperatura d'ebullició.";
+  } else {
+    document.getElementById("liquidEstat").textContent = "Líquid sec";
+    document.getElementById("ebullicio").textContent =
+      "Punt d'ebullició: més alt";
+    document.getElementById("liquidInfo").textContent =
+      "El líquid sec no ha absorbit la humitat que faria baixar el seu punt d'ebullició.";
+  }
+}
+
+function llumFre(premut) {
+  const llum = document.getElementById("llumStop");
+  const info = document.getElementById("llumInfo");
+  if (premut) {
+    llum.textContent = "LLUM STOP: ENCESA";
+    info.textContent =
+      "El commutador tanca el circuit i permet que el corrent arribi a les làmpades del pilot.";
+  } else {
+    llum.textContent = "LLUM STOP: APAGADA";
+    info.textContent =
+      "En deixar anar el pedal, el circuit queda interromput i els llums s'apaguen.";
+  }
+}
+
+function testimoni(tipus) {
+  const nom = document.getElementById("testimoniNom");
+  const info = document.getElementById("testimoniInfo");
+  const icona = document.getElementById("testimoniIcona");
+
+  if (tipus === "nivell") {
+    icona.textContent = "⚠️";
+    nom.textContent = "Nivell del líquid de frens";
+    info.textContent =
+      "S'encén quan baixa el nivell del líquid del dipòsit. Un sensor amb flotador detecta el descens del nivell.";
+  } else if (tipus === "pastilles") {
+    icona.textContent = "🔧";
+    nom.textContent = "Desgast de les pastilles";
+    info.textContent =
+      "Indica que les pastilles han arribat a una espessor mínima. Un cable incorporat al ferodo permet activar el testimoni.";
+  } else {
+    icona.textContent = "🅿️";
+    nom.textContent = "Fre d'estacionament";
+    info.textContent =
+      "Indica que s'ha accionat el fre d'estacionament. Funciona mitjançant un polsador situat al fre de mà.";
+  }
+}
+</script>
+
+
+</section>
+
+
+<!-- ACTIVITATS -->
+
+<section id="activitats" class="seccio">
+<h2> Activitats per practicar</h2>
+<p>Respon les preguntes i comprova els resultats. 
+Vinga Martí un últim pas i arribes a l'examen.</p>
+
+<div id="llistaActivitats"></div>
+
+<button class="accion" onclick="corregirActivitats()">
+Corregir activitats
+</button>
+
+<p id="resultatActivitats"></p>
+</section>
+
+
+<!-- EXAMEN -->
+
+<section id="examen" class="seccio">
+<h2> Examen autoavaluatiu</h2>
+
+<p>20 preguntes tipus test. Cada pregunta correcta val 0,5 punts.</p>
+<p>Selecciona una única resposta per pregunta. Martí podràs superar l'examen? Ànims!</p>
+
+<div id="preguntesExamen"></div>
+
+<button class="accion" onclick="corregirExamen()">
+Finalitzar i corregir examen
+</button>
+
+<p id="resultat"></p>
+<button class="accion" id="repetir" style="display:none"
+onclick="reiniciarExamen()">Repetir examen</button>
+
+</section>
+
+</main>
+
+<footer>
+Projecte educatiu · Components del fre
+</footer>
+
+
+<script>
+
+// CANVI DE SECCIONS
+
+function mostrar(id) {
+    document.querySelectorAll('.seccio').forEach(s => {
+        s.classList.remove('activa');
+    });
+
+    document.getElementById(id).classList.add('activa');
+}
+
+
+// ACTIVITATS
+
+const activitats = [
+{
+p: "Quina és la funció principal del servofrè?",
+o: ["Augmentar la temperatura", "Amplificar la força del pedal", "Refredar el líquid"],
+r: 1
+},
+{
+p: "Quin tipus de canalització és generalment d'acer?",
+o: ["Flexible", "De goma", "Rígida"],
+r: 2
+},
+{
+p: "Què significa que el líquid de frens és higroscòpic?",
+o: ["Absorbeix humitat", "Rebutja l'aigua", "Es congela fàcilment"],
+r: 0
+},
+{
+p: "Quin element detecta el nivell del líquid?",
+o: ["Una molla", "Un flotador", "Una politja"],
+r: 1
+},
+{
+p: "Quina és la funció dels correctors de frenada?",
+o: ["Augmentar la velocitat", "Refredar els discos", "Regular la pressió de frenada"],
+r: 2
+}
+];
+
+function carregarActivitats() {
+    let html = "";
+
+    activitats.forEach((q,i) => {
+        html += `<div class="pregunta">
+        <b>${i+1}. ${q.p}</b>`;
+
+        q.o.forEach((op,j) => {
+            html += `<label>
+            <input type="radio" name="act${i}" value="${j}">
+            ${op}</label>`;
+        });
+
+        html += "</div>";
+    });
+
+    document.getElementById("llistaActivitats").innerHTML = html;
+}
+
+function corregirActivitats() {
+    let correctes = 0;
+
+    activitats.forEach((q,i) => {
+        let r = document.querySelector(`input[name="act${i}"]:checked`);
+        if (r && Number(r.value) === q.r) correctes++;
+    });
+
+    document.getElementById("resultatActivitats").textContent =
+        `Has encertat ${correctes} de ${activitats.length} preguntes.`;
+}
+
+
+// EXAMEN FINAL
+
+const examen = [
+["Quina funció té el pedal de fre?",
+["Activar el fre de servei","Refredar el motor","Regular la suspensió"],0],
+
+["Quina relació mecànica aproximada té el pedal?",
+["1:1","1:5 a 1:8","1:20"],1],
+
+["Quina és la funció del servofrè?",
+["Augmentar la força aplicada","Reduir el líquid","Bloquejar les rodes"],0],
+
+["On se situa el servofrè?",
+["Al dipòsit","Entre el pedal i el cilindre mestre","Al disc"],1],
+
+["Què utilitza el servofrè per buit?",
+["Aigua","Oli mineral","Depressió"],2],
+
+["Quin servofrè és molt utilitzat en automòbils?",
+["Mastervac","Hidrovac","Elèctric de direcció"],0],
+
+["Quina és la funció de la bomba de buit?",
+["Generar depressió","Augmentar la pressió dels pneumàtics","Refredar els frens"],0],
+
+["Quina depressió indiquen els apunts per a la bomba de buit?",
+["2 a 4 bars","0,5 a 0,9 bars","5 a 8 bars"],1],
+
+["Per què s'utilitzen correctors de frenada?",
+["Per evitar el bloqueig de les rodes posteriors","Per augmentar el consum","Per encendre els pilots"],0],
+
+["De què depèn el compensador en funció de la càrrega?",
+["De la temperatura","Del pes del vehicle","De la velocitat del vent"],1],
+
+["Quin corrector actua segons la desceleració?",
+["Compensador fix","Compensador d'inèrcia","Compensador del bombí"],1],
+
+["Què és l'EBD?",
+["Un sistema de distribució electrònica de frenada","Un tipus de líquid","Una canalització"],0],
+
+["Quina és la funció de les canalitzacions?",
+["Unir els elements del circuit i permetre el pas del líquid","Augmentar la temperatura","Subjectar el pedal"],0],
+
+["De quin material són generalment les canonades rígides?",
+["Cautxú","Acer","Plàstic tou"],1],
+
+["Quina és la funció del líquid de frens?",
+["Transmetre la pressió","Lubricar el motor","Refredar el radiador"],0],
+
+["Què significa punt d'ebullició?",
+["Temperatura màxima abans de passar a gas","Pressió del pedal","Gruix de les pastilles"],0],
+
+["Què passa quan el líquid absorbeix aigua?",
+["Augmenta sempre la seva eficàcia","Disminueix el punt d'ebullició","Es torna sòlid"],1],
+
+["Quina característica tenen els olis minerals?",
+["Són higroscòpics","No absorbeixen aigua","S'han de barrejar amb DOT"],1],
+
+["Quin element encén els llums de fre?",
+["El commutador del pedal","El dipòsit","La bomba de buit"],0],
+
+["Què detecta el testimoni de desgast de pastilles?",
+["La temperatura del motor","El desgast de les pastilles","El nivell de combustible"],1]
+];
+
+function carregarExamen() {
+    let html = "";
+
+    examen.forEach((q,i) => {
+        html += `<div class="pregunta">
+        <b>${i+1}. ${q[0]}</b>`;
+
+        q[1].forEach((op,j) => {
+            html += `<label>
+            <input type="radio" name="ex${i}" value="${j}">
+            ${op}</label>`;
+        });
+
+        html += "</div>";
+    });
+
+    document.getElementById("preguntesExamen").innerHTML = html;
+}
+
+function corregirExamen() {
+    let correctes = 0;
+    let contestades = 0;
+
+    examen.forEach((q,i) => {
+        let r = document.querySelector(`input[name="ex${i}"]:checked`);
+
+        if (r) {
+            contestades++;
+            if (Number(r.value) === q[2]) correctes++;
+        }
+    });
+
+    if (contestades < examen.length) {
+        document.getElementById("resultat").textContent =
+            "Has de respondre totes les preguntes abans de finalitzar.";
+        return;
+    }
+
+    let nota = correctes / examen.length * 10;
+
+    document.getElementById("resultat").innerHTML =
+        `Resultat: ${correctes} de 20 encerts.<br>
+        Nota final: ${nota.toFixed(2)} / 10<br>
+        ${nota >= 5 ? "Molt bé! Has aprovat l'examen." : "Cal continuar estudiant i practicar."}`;
+
+    document.querySelectorAll('#preguntesExamen input').forEach(input => {
+        input.disabled = true;
+    });
+
+    document.getElementById("repetir").style.display = "inline-block";
+}
+
+function reiniciarExamen() {
+    carregarExamen();
+    document.getElementById("resultat").textContent = "";
+    document.getElementById("repetir").style.display = "none";
+}
+
+carregarActivitats();
+carregarExamen();
+
+</script>
+
+</body>
+</html>
